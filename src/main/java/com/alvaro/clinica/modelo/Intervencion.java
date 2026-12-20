@@ -1,8 +1,8 @@
 package com.alvaro.clinica.modelo;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
@@ -25,13 +25,13 @@ public class Intervencion extends Cita {
 	@ManyToMany
 	@JoinTable(name = "intervencion_cirujano", joinColumns = @JoinColumn(name = "idCita"),
 			inverseJoinColumns = @JoinColumn(name = "idEmpleado"))
-	private List<Cirujano> cirujanos = new ArrayList<>();
+	private Set<Cirujano> cirujanos = new HashSet<>();
 
 	protected Intervencion() {
 	}
 
 	public Intervencion(LocalDateTime fechaHora, String anotacion, Tratamiento tratamiento, Enfermero enfermero,
-			Integer duracionMin, List<Cirujano> cirujanos) {
+			Integer duracionMin, Set<Cirujano> cirujanos) {
 		super(fechaHora, anotacion, tratamiento, enfermero);
 		this.duracionMin = duracionMin;
 		this.cirujanos = cirujanos;
@@ -45,11 +45,11 @@ public class Intervencion extends Cita {
 		this.duracionMin = duracionMin;
 	}
 
-	public List<Cirujano> getCirujanos() {
+	public Set<Cirujano> getCirujanos() {
 		return cirujanos;
 	}
 
-	public void setCirujanos(List<Cirujano> cirujanos) {
+	public void setCirujanos(Set<Cirujano> cirujanos) {
 		this.cirujanos = cirujanos;
 	}
 }

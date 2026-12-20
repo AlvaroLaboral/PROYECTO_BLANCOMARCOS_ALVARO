@@ -169,4 +169,22 @@ public class Paciente {
 	public void setHistorial(Historial historial) {
 		this.historial = historial;
 	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (!(o instanceof Paciente otro)) {
+			return false;
+		}
+		// Dos objetos son iguales si tienen el mismo id (los nuevos, sin id, nunca)
+		return getIdPaciente() != null && getIdPaciente().equals(otro.getIdPaciente());
+	}
+
+	@Override
+	public int hashCode() {
+		// Constante para que no cambie al guardarlo y recibir el id
+		return Paciente.class.hashCode();
+	}
 }

@@ -88,4 +88,22 @@ public abstract class Cita {
 	public void setEnfermero(Enfermero enfermero) {
 		this.enfermero = enfermero;
 	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (!(o instanceof Cita otro)) {
+			return false;
+		}
+		// Dos objetos son iguales si tienen el mismo id (los nuevos, sin id, nunca)
+		return getIdCita() != null && getIdCita().equals(otro.getIdCita());
+	}
+
+	@Override
+	public int hashCode() {
+		// Constante para que no cambie al guardarlo y recibir el id
+		return Cita.class.hashCode();
+	}
 }

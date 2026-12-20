@@ -5,6 +5,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
+import com.alvaro.clinica.config.StageManager;
+import com.alvaro.clinica.view.FxmlView;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
 

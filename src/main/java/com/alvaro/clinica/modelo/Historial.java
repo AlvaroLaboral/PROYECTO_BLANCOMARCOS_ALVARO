@@ -74,4 +74,22 @@ public class Historial {
 	public void setAlergias(List<Alergia> alergias) {
 		this.alergias = alergias;
 	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (!(o instanceof Historial otro)) {
+			return false;
+		}
+		// Dos objetos son iguales si tienen el mismo id (los nuevos, sin id, nunca)
+		return getNumHistoria() != null && getNumHistoria().equals(otro.getNumHistoria());
+	}
+
+	@Override
+	public int hashCode() {
+		// Constante para que no cambie al guardarlo y recibir el id
+		return Historial.class.hashCode();
+	}
 }
